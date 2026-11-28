@@ -1,0 +1,29 @@
+# Caminhos locais dos dados (não publicar)
+caminho_dados.txt
+caminho_pld.txt
+**/caminho_*.txt
+
+# Documentos originais (PNCP, edital, relatórios) — contêm nomes, assinaturas e às vezes CPFs
+*.pdf
+*.docx
+*.xlsx
+
+# Base bruta da CCEE e PLD
+*.parquet
+*.csv
+*.zip
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Versões antigas e rascunhos
+*_backup*.ipynb
+*_revisado.ipynb
+*_v[0-9].html
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
