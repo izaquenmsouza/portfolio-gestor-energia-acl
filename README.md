@@ -1,40 +1,108 @@
-# Portfólio: gestão de contratos de energia no Mercado Livre (ACL)
+# Gestão de contrato de energia no Mercado Livre: 16 meses de consumo horário de 15 unidades consumidoras do SAAE Lençóis Paulista
 
-Estudo independente sobre a gestão técnica, econômica e contratual de unidades consumidoras no **Ambiente de Contratação Livre (ACL)** de energia elétrica, a partir de contratos reais de órgãos públicos e de dados públicos.
+Case de portfólio em gestão de energia no Ambiente de Contratação Livre (ACL), desenvolvido a partir de um contrato público real e de dados abertos da CCEE, com foco na análise de aderência contratual, perfil de consumo, flexibilidade, exposição ao PLD, custos e estratégia de renovação.
 
-> Estudo independente desenvolvido com dados públicos da CCEE e documentos do PNCP. Não é trabalho prestado aos órgãos citados.
+> Estudo independente desenvolvido com dados públicos da CCEE e documentos do PNCP. Não é trabalho prestado ao SAAE Lençóis Paulista.
 
-## Casos
+## Acesse
 
-| Caso | Contrato | Situação | Links |
-|---|---|---|---|
-| **SAAE Lençóis Paulista** (saneamento, 15 unidades consumidoras) | Contrato nº 04/2025, energia incentivada 50%, 2025–2027 | Concluído | [Notebook](saae_lp/saae_lp.ipynb) · [Plataforma](https://izaquenmsouza.github.io/portfolio-gestor-energia-acl/) · [Resumo do caso](saae_lp/README.md) |
-| SEMAE Piracicaba (saneamento, 17 unidades consumidoras) | Contrato 2023–2027 | Em andamento | — |
-| UNICAMP (campus universitário) | Contrato emergencial 2026 | Em andamento | — |
+- **Plataforma interativa:** https://izaquenmsouza.github.io/portfolio-gestor-energia-acl/
+- **Notebook completo da análise:** https://github.com/izaquenmsouza/portfolio-gestor-energia-acl/blob/main/saae_lp/saae_lp.ipynb
 
-## O que cada caso contém
+## Visão geral
 
-- **Notebook em Python** (pandas e DuckDB), escrito como uma análise exploratória em capítulos: conferência da base, carteira, aderência contratual, sazonalidade, perfil horário, flexibilidade, exposição ao PLD, previsibilidade, custos e estratégia de renovação. Cada capítulo termina com conclusões e recomendações.
-- **Plataforma interativa** (HTML + Apache ECharts), que mostra os resultados de forma navegável: visão geral, carteira de unidades, mapa de consumo, matriz histórica com curva de carga horária e página individual de cada unidade.
+O SAAE Lençóis Paulista, autarquia de água e esgoto, migrou 15 unidades consumidoras (estações de tratamento, poços e elevatórias) para o mercado livre de energia a partir de jun/2025, por meio do Contrato nº 04/2025 (Pregão Eletrônico nº 90006/2025).
 
-## Fontes de dados
+Este projeto analisa o contrato do ponto de vista do consultor do lado do cliente: quanto se consome, se o volume contratado está adequado, quanto a energia custa de fato e o que negociar na renovação. As análises foram feitas em Python (pandas e DuckDB) sobre a medição horária de cada unidade, e os resultados foram reunidos em uma plataforma interativa de acompanhamento.
 
-- **CCEE – Dados Abertos:** consumo horário por perfil de agente e PLD horário ([dadosabertos.ccee.org.br](https://dadosabertos.ccee.org.br/)).
-- **PNCP – Portal Nacional de Contratações Públicas:** editais, termos de referência e contratos ([pncp.gov.br](https://pncp.gov.br/)).
-- **Portais da transparência** dos órgãos, para pagamentos.
+## Objetivos do projeto
 
-Os documentos originais (PDFs) e as bases brutas não são publicados neste repositório; são usados apenas os parâmetros e os dados agregados necessários.
+1. Validar a base de consumo horário da CCEE para as 15 unidades consumidoras do contrato.
+2. Avaliar a aderência do consumo ao volume contratado e à banda de flexibilidade (±30%).
+3. Investigar sazonalidade, perfil horário e comportamento no horário de ponta.
+4. Estimar a exposição horária ao PLD e o custo real da energia (energia, encargos da CCEE e gestão).
+5. Comparar o consumo atual com o histórico que fundamentou a contratação (2022–2023) e construir um orçamento energético estimado por unidade.
+6. Propor recomendações para a renovação do contrato a partir de 2028.
+7. Transformar os resultados em uma plataforma interativa, inspirada em interfaces do mercado financeiro.
+
+## Contrato analisado
+
+| Item | Valor |
+|---|---|
+| Contrato | nº 04/2025 · Pregão Eletrônico nº 90006/2025 |
+| Produto | Energia incentivada 50%, centro de gravidade SE/CO |
+| Vigência do suprimento | mai/2025 a dez/2027 |
+| Volume | 1,40 MW médio (2025) e 1,60 MW médio (2026–2027), flat |
+| Flexibilidade | ±30% ao mês |
+| Preço | R$ 264,14/MWh sem ICMS |
+
+## Base de dados
+
+- **Consumo horário por perfil de agente (CCEE):** https://dadosabertos.ccee.org.br/dataset/consumo_horario_perfil_agente
+- **PLD horário (CCEE):** https://dadosabertos.ccee.org.br/
+- **Editais, termo de referência e contrato (PNCP):** https://pncp.gov.br/
+- **Pagamentos:** Portal da Transparência do SAAE Lençóis Paulista.
+- **Histórico de consumo de 2022–2023:** estudo que fundamentou a contratação, publicado com os documentos do pregão.
+
+Os documentos originais (PDFs) e as bases brutas não são publicados neste repositório. São usados apenas os parâmetros e os dados agregados necessários.
+
+## Principais resultados
+
+**Base analisada**
+- 159.912 registros horários
+- 15 unidades consumidoras
+- 16 meses de referência (jun/2025 a set/2026)
+- 16.852,8 MWh medidos no período
+- 12 meses de histórico anterior à migração (ago/2022 a jul/2023)
+
+**Achados**
+- **Contrato bem dimensionado:** uso mensal entre 94,5% e 107,3% do volume contratado, longe dos limites da banda (70% a 130%).
+- **O preço do contrato não é o custo da energia:** com encargos da CCEE, gestão e acerto horário, o custo estimado ficou entre R$ 296 e R$ 336/MWh (mai–set/2026, sem ICMS), contra R$ 264,14 do contrato.
+- **Folga contratual cerca de 4 vezes maior que a variação observada:** uma faixa de ±15% cobriria os cenários testados, se o desconto oferecido passar de ~R$ 5–6/MWh.
+- **Sazonalidade fraca (~±4%):** a recomendação é manter o contrato flat.
+- **Horário de ponta:** só 1 das 15 unidades reduz o consumo entre 18h e 21h. Deslocar bombeamento para fora da ponta é uma oportunidade a investigar.
+- **Consumo de volta ao nível usado para contratar, mas redistribuído:** as 12 unidades originais estão no mesmo nível total de 2022–2023; algumas consomem bem mais que antes e outras, menos.
+
+## Visualização
+
+A plataforma interativa reúne os resultados em seis telas: visão geral, carteira de unidades (no estilo de uma watchlist), mapa de consumo (treemap), matriz histórica com curva de carga horária de cada dia, análise individual por unidade e uma aba com fontes e métodos. Cada unidade pode ser comparada com seis referências: orçamento energético estimado, histórico da contratação, período anterior, mesmo período do ano anterior e médias móveis de 30 e 90 dias.
+
+https://izaquenmsouza.github.io/portfolio-gestor-energia-acl/
+
+## Ferramentas
+
+Python · pandas · DuckDB · matplotlib · Jupyter · HTML/CSS/JavaScript · Apache ECharts · GitHub Pages
+
+## Estrutura do repositório
+
+```
+portfolio-gestor-energia-acl/
+├── README.md
+├── LICENSE
+├── index.html                  redireciona para a plataforma
+└── saae_lp/
+    ├── README.md               resumo do caso e como reproduzir
+    ├── saae_lp.ipynb           notebook da análise (capítulos 0 a 11)
+    └── plataforma/
+        ├── plataforma_energia_saae_lp.html
+        └── dados/              dados agregados exportados pelo notebook
+```
 
 ## Cuidados adotados
 
 - Separação explícita entre **dado real**, **estimativa** e **cenário hipotético**.
 - Inconsistências tratadas como **pontos de conferência**, não como erro de alguém.
-- Sem endereços ou localização das unidades consumidoras (infraestrutura de saneamento).
-- Os dados da CCEE têm defasagem de publicação: as análises não são monitoramento em tempo real.
+- Sem endereços ou localização das unidades (infraestrutura de saneamento).
+- Os dados da CCEE têm defasagem de publicação: não é monitoramento em tempo real.
+
+## Próximos casos
+
+- SEMAE Piracicaba (17 unidades consumidoras, contrato 2023–2027) — em andamento
+- UNICAMP (campus universitário, contrato emergencial de 2026) — em andamento
 
 ## Autor
 
-**Izaque Souza** · [LinkedIn](https://www.linkedin.com/in/izaque-souza-367033114)
+**Izaque Souza** · https://www.linkedin.com/in/izaque-souza-367033114
 
 ## Licença
 
